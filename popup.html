@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>PhishSense</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <header>
+      <div>
+        <h2><span class="logo-icon">🛡️</span> PhishSense</h2>
+        <div class="subtitle">Smart Gmail Security Engine</div>
+      </div>
+      <div class="status-badge">Active</div>
+    </header>
+
+
+    <!-- Trusted Contacts -->
+    <div class="section">
+      <h3>💗 Trusted Contacts</h3>
+      <p class="section-desc">Emails from these addresses are always marked Personal.</p>
+      <div class="contact-input-row">
+        <input type="email" id="contact-input" placeholder="friend@example.com" autocomplete="off">
+        <button class="btn-add" id="add-contact-btn">Add</button>
+      </div>
+      <div id="contacts-list"></div>
+    </div>
+
+    <!-- Feature Toggles -->
+    <div class="section">
+      <h3>⚙️ Features</h3>
+      <div class="toggle-row">
+        <span class="toggle-label">Smart Sorting</span>
+        <label class="switch">
+          <input type="checkbox" id="toggle-sort">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Link Protection</span>
+        <label class="switch">
+          <input type="checkbox" id="toggle-link">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Risky Highlighting</span>
+        <label class="switch">
+          <input type="checkbox" id="toggle-highlight">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Top Priority -->
+    <div class="section">
+      <h3>⭐ Top Priority</h3>
+      <p class="section-desc">Pin one category to the absolute top of your inbox.</p>
+      <select id="top-category">
+        <option value="none">— Default Order —</option>
+        <option value="risky">❗ Risky</option>
+        <option value="work">⭐ Work / Opportunities</option>
+        <option value="personal">💗 Personal / Contacts</option>
+        <option value="updates">🔵 Updates</option>
+        <option value="broadcast">🟡 Broadcast</option>
+        <option value="promo">⚪ Promotional</option>
+        <option value="general">⚫ General</option>
+      </select>
+      <button class="btn-primary" id="save-btn">Save Preference</button>
+      <div id="msg">✓ Saved!</div>
+    </div>
+
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

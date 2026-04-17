@@ -1,0 +1,715 @@
+.ps-tag {
+  margin-right: 8px;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: bold;
+  display: inline-block;
+}
+
+/* ================== CATEGORY BADGES ================== */
+
+.ps-risky {
+  color: #ff3b3b;
+  background: rgba(255, 59, 59, 0.1);
+  border: 1px solid #ff3b3b;
+}
+
+.ps-work {
+  color: #f4b400;
+  background: rgba(244, 180, 0, 0.1);
+  border: 1px solid #f4b400;
+}
+
+.ps-personal {
+  color: #ff6fa5;
+  background: rgba(255, 111, 165, 0.1);
+  border: 1px solid #ff6fa5;
+}
+
+.ps-updates {
+  color: #4285f4;
+  background: rgba(66, 133, 244, 0.1);
+  border: 1px solid #4285f4;
+}
+
+.ps-broadcast {
+  color: #fbbc05;
+  background: rgba(251, 188, 5, 0.1);
+  border: 1px solid #fbbc05;
+}
+
+.ps-promo {
+  color: #9e9e9e;
+  background: rgba(158, 158, 158, 0.1);
+  border: 1px solid #9e9e9e;
+}
+
+.ps-general {
+  color: #bbbbbb;
+  background: rgba(180, 180, 180, 0.1);
+  border: 1px solid #bbbbbb;
+}
+
+/* ================== RISK ROW HIGHLIGHT ================== */
+
+.ps-risk-row {
+  background: rgba(255, 59, 59, 0.05) !important;
+  border-left: 3px solid #ff3b3b !important;
+}
+
+/* ================== LINK WARNING OVERLAY ================== */
+
+#ps-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  z-index: 999999;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+#ps-overlay-box {
+  background: #0d0e15;
+  border: 1px solid #ff3b3b;
+  border-radius: 16px;
+  padding: 32px 28px;
+  max-width: 440px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 0 48px rgba(255, 59, 59, 0.25), 0 8px 32px rgba(0, 0, 0, 0.6);
+  animation: ps-slide-in 0.18s ease-out;
+}
+
+@keyframes ps-slide-in {
+  from { opacity: 0; transform: translateY(-12px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)     scale(1);    }
+}
+
+#ps-overlay-icon {
+  font-size: 42px;
+  line-height: 1;
+  margin-bottom: 14px;
+}
+
+#ps-overlay-title {
+  color: #ff3b3b;
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  letter-spacing: 0.2px;
+}
+
+#ps-overlay-reason {
+  color: #8b949e;
+  font-size: 13px;
+  margin: 0 0 16px 0;
+  line-height: 1.5;
+}
+
+#ps-overlay-url {
+  background: #1a1d27;
+  border: 1px solid #2d313f;
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: #c9d1d9;
+  font-size: 12px;
+  font-family: 'SFMono-Regular', Consolas, monospace;
+  word-break: break-all;
+  margin-bottom: 22px;
+  text-align: left;
+  line-height: 1.5;
+}
+
+#ps-overlay-actions {
+  display: flex;
+  gap: 10px;
+}
+
+#ps-overlay-cancel {
+  flex: 1;
+  padding: 11px;
+  background: #1a1d27;
+  color: #e0e6ed;
+  border: 1px solid #2d313f;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.15s;
+}
+
+#ps-overlay-cancel:hover {
+  background: #2d313f;
+}
+
+#ps-overlay-confirm {
+  flex: 1;
+  padding: 11px;
+  background: rgba(255, 59, 59, 0.12);
+  color: #ff3b3b;
+  border: 1px solid #ff3b3b;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.15s;
+}
+
+#ps-overlay-confirm:hover {
+  background: rgba(255, 59, 59, 0.25);
+}
+
+/* ================== RISKY EMAIL THREAT MODAL ================== */
+
+#ps-threat-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.82);
+  z-index: 999998;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(6px);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+#ps-threat-box {
+  background: #0d0e15;
+  border: 1px solid rgba(255, 59, 59, 0.35);
+  border-radius: 18px;
+  padding: 36px 32px 28px;
+  max-width: 520px;
+  width: 92%;
+  box-shadow:
+    0 0 60px rgba(255, 59, 59, 0.15),
+    0 0 120px rgba(255, 59, 59, 0.06),
+    0 12px 48px rgba(0, 0, 0, 0.7);
+  animation: ps-threat-enter 0.22s ease-out;
+  position: relative;
+  overflow: hidden;
+}
+
+#ps-threat-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #ff3b3b, #ff6b3b, #ff3b3b);
+  animation: ps-threat-glow 2s ease-in-out infinite;
+}
+
+@keyframes ps-threat-enter {
+  from { opacity: 0; transform: translateY(-16px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0)     scale(1);    }
+}
+
+@keyframes ps-threat-glow {
+  0%, 100% { opacity: 0.7; }
+  50%      { opacity: 1; }
+}
+
+#ps-threat-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+#ps-threat-header .threat-icon {
+  font-size: 28px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+#ps-threat-header h3 {
+  margin: 0;
+  color: #ff3b3b;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+#ps-threat-desc {
+  color: #8b949e;
+  font-size: 13.5px;
+  margin: 0 0 20px 0;
+  line-height: 1.55;
+}
+
+#ps-threat-desc strong {
+  color: #c9d1d9;
+}
+
+/* Explainability Output Section */
+#ps-explainability {
+  background: #111320;
+  border-left: 3px solid #ff6b3b;
+  border-radius: 0 10px 10px 0;
+  padding: 16px 18px;
+  margin-bottom: 22px;
+}
+
+#ps-explainability-title {
+  color: #e0e6ed;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 0 0 10px 0;
+  letter-spacing: 0.2px;
+}
+
+#ps-explainability-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#ps-explainability-list li {
+  color: #9ba4b0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+#ps-explainability-list li:last-child {
+  border-bottom: none;
+}
+
+#ps-explainability-list li .signal-category {
+  color: #c9d1d9;
+  font-weight: 500;
+}
+
+#ps-explainability-list li .signal-match {
+  color: #ff9f43;
+  font-weight: 500;
+}
+
+#ps-threat-question {
+  color: #8b949e;
+  font-size: 13px;
+  margin: 0 0 20px 0;
+  line-height: 1.55;
+}
+
+/* Action Buttons */
+#ps-threat-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#ps-threat-sandbox-btn {
+  flex: 1.4;
+  padding: 13px 18px;
+  background: linear-gradient(135deg, #00e68a, #00cc7a);
+  color: #0d0e15;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 16px rgba(0, 230, 138, 0.25);
+}
+
+#ps-threat-sandbox-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(0, 230, 138, 0.35);
+  background: linear-gradient(135deg, #00ff99, #00e68a);
+}
+
+#ps-threat-sandbox-btn .shield-icon {
+  font-size: 16px;
+}
+
+#ps-threat-proceed-btn {
+  flex: 0.8;
+  padding: 13px 14px;
+  background: #1a1d27;
+  color: #8b949e;
+  border: 1px solid #2d313f;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+
+#ps-threat-proceed-btn:hover {
+  background: #2d313f;
+  color: #c9d1d9;
+}
+
+#ps-threat-cancel-btn {
+  flex: 0.5;
+  padding: 13px 14px;
+  background: rgba(255, 59, 59, 0.9);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+
+#ps-threat-cancel-btn:hover {
+  background: #ff3b3b;
+}
+
+/* ================== SANDBOX VIEW OVERLAY ================== */
+
+#ps-sandbox-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #0b0c14;
+  z-index: 999997;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-y: auto;
+  animation: ps-sandbox-enter 0.25s ease-out;
+}
+
+@keyframes ps-sandbox-enter {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+#ps-sandbox-header {
+  background: #111320;
+  border-bottom: 1px solid #1e2029;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+#ps-sandbox-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#ps-sandbox-title {
+  color: #e0e6ed;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+#ps-sandbox-title .sandbox-shield {
+  font-size: 16px;
+}
+
+#ps-sandbox-badges {
+  display: flex;
+  gap: 12px;
+  margin-top: 2px;
+}
+
+#ps-sandbox-badges span {
+  font-size: 11px;
+  color: #5a6070;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+#ps-sandbox-close-btn {
+  padding: 8px 16px;
+  background: rgba(255, 59, 59, 0.12);
+  color: #ff3b3b;
+  border: 1px solid rgba(255, 59, 59, 0.3);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+
+#ps-sandbox-close-btn:hover {
+  background: rgba(255, 59, 59, 0.25);
+}
+
+#ps-sandbox-content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+#ps-sandbox-subject {
+  color: #e0e6ed;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 16px 0;
+  padding: 14px 18px;
+  background: #111320;
+  border-radius: 10px;
+  border: 1px solid #1e2029;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#ps-sandbox-subject .risk-flag {
+  color: #ff3b3b;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+#ps-sandbox-body {
+  background: #111320;
+  border: 1px solid #1e2029;
+  border-radius: 10px;
+  padding: 20px 22px;
+  color: #9ba4b0;
+  font-size: 13.5px;
+  line-height: 1.7;
+  word-break: break-word;
+}
+
+#ps-sandbox-body a {
+  color: #4a5060 !important;
+  text-decoration: line-through !important;
+  pointer-events: none !important;
+  cursor: not-allowed !important;
+}
+
+#ps-sandbox-body img {
+  display: none !important;
+}
+
+#ps-sandbox-body button,
+#ps-sandbox-body input[type="submit"] {
+  pointer-events: none !important;
+  opacity: 0.3 !important;
+}
+
+/* ================== FIRST-TIME SENDER BADGE ================== */
+
+.ps-new-sender {
+  color: #00d4aa !important;
+  background: rgba(0, 212, 170, 0.1) !important;
+  border: 1px solid rgba(0, 212, 170, 0.4) !important;
+  font-size: 10px !important;
+  padding: 2px 6px !important;
+  margin-left: 4px !important;
+  animation: ps-new-pulse 1.5s ease-in-out 1;
+}
+
+@keyframes ps-new-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* ================== INLINE RISK BANNER ================== */
+
+#ps-inline-risk-banner {
+  margin-bottom: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 59, 59, 0.3);
+  background: linear-gradient(135deg, rgba(255, 59, 59, 0.08), rgba(255, 107, 59, 0.05));
+  padding: 14px 18px;
+  animation: ps-banner-enter 0.3s ease-out;
+}
+
+@keyframes ps-banner-enter {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.ps-inline-banner-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ps-inline-banner-icon {
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.ps-inline-banner-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ps-inline-banner-text strong {
+  color: #ff3b3b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ps-inline-banner-text span {
+  color: #8b949e;
+  font-size: 12px;
+}
+
+#ps-inline-sandbox-btn {
+  padding: 8px 14px;
+  background: linear-gradient(135deg, #00e68a, #00cc7a);
+  color: #0d0e15;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+#ps-inline-sandbox-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 230, 138, 0.3);
+}
+
+/* ================== REPLY-TO MISMATCH BANNER ================== */
+
+#ps-reply-mismatch-banner {
+  margin-bottom: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 159, 67, 0.3);
+  background: rgba(255, 159, 67, 0.06);
+  padding: 12px 16px;
+  animation: ps-banner-enter 0.3s ease-out;
+}
+
+.ps-mismatch-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ps-mismatch-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.ps-mismatch-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ps-mismatch-text strong {
+  color: #ff9f43;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ps-mismatch-text span {
+  color: #8b949e;
+  font-size: 12px;
+}
+
+.ps-mismatch-text em {
+  color: #c9d1d9;
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* ================== CONFIDENCE SCORE (THREAT MODAL) ================== */
+
+#ps-threat-header {
+  display: flex;
+  align-items: center;
+}
+
+#ps-threat-score-badge {
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+  letter-spacing: 0.3px;
+}
+
+.ps-score-critical {
+  background: rgba(255, 59, 59, 0.15);
+  color: #ff3b3b;
+  border: 1px solid rgba(255, 59, 59, 0.3);
+}
+
+.ps-score-high {
+  background: rgba(255, 159, 67, 0.15);
+  color: #ff9f43;
+  border: 1px solid rgba(255, 159, 67, 0.3);
+}
+
+.ps-score-moderate {
+  background: rgba(255, 217, 61, 0.15);
+  color: #ffd93d;
+  border: 1px solid rgba(255, 217, 61, 0.3);
+}
+
+#ps-threat-confidence {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  margin-top: 4px;
+}
+
+#ps-threat-confidence-bar {
+  flex: 1;
+  height: 6px;
+  background: #1a1d27;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+#ps-threat-confidence-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.6s ease-out;
+  width: 0;
+}
+
+.ps-fill-critical {
+  background: linear-gradient(90deg, #ff3b3b, #ff6b3b);
+}
+
+.ps-fill-high {
+  background: linear-gradient(90deg, #ff9f43, #ff6b3b);
+}
+
+.ps-fill-moderate {
+  background: linear-gradient(90deg, #ffd93d, #ff9f43);
+}
+
+#ps-threat-confidence-label {
+  font-size: 11px;
+  color: #8b949e;
+  font-weight: 600;
+  white-space: nowrap;
+  min-width: 140px;
+  text-align: right;
+}

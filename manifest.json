@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "PhishSense",
+  "version": "1.1",
+  "description": "Smart Gmail Security & Priority Engine",
+  "permissions": [
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "host_permissions": [
+    "https://mail.google.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mail.google.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ]
+    }
+  ]
+}
